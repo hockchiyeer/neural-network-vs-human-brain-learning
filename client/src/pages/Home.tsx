@@ -1,6 +1,5 @@
 import * as d3 from "d3";
 import { motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
 import * as React from "react";
 import { useInView } from "react-intersection-observer";
 
@@ -107,24 +106,45 @@ model = Transformer(
 const resourceData = [
   { category: "Time", human: 20, machine: 85, label: "Training Time" },
   { category: "Energy", human: 15, machine: 90, label: "Energy Consumption" },
-  { category: "Storage", human: 25, machine: 80, label: "Storage Requirements" },
-  { category: "Flexibility", human: 85, machine: 30, label: "Learning Flexibility" },
-  { category: "Generalization", human: 80, machine: 40, label: "Few-Shot Learning" },
-];
-
-const navLinks = [
-  { href: "#overview", label: "Overview" },
-  { href: "#comparison", label: "Comparison" },
-  { href: "#action", label: "In Action" },
-  { href: "#details", label: "Details" },
-  { href: "#resources", label: "Resources" },
-  { href: "#future", label: "Future" },
+  {
+    category: "Storage",
+    human: 25,
+    machine: 80,
+    label: "Storage Requirements",
+  },
+  {
+    category: "Flexibility",
+    human: 85,
+    machine: 30,
+    label: "Learning Flexibility",
+  },
+  {
+    category: "Generalization",
+    human: 80,
+    machine: 40,
+    label: "Few-Shot Learning",
+  },
 ];
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
 };
+
+function useEpochCounter(isActive: boolean) {
+  const [epoch, setEpoch] = React.useState(1);
+  React.useEffect(() => {
+    if (!isActive) {
+      setEpoch(1);
+      return;
+    }
+    const interval = setInterval(() => {
+      setEpoch((prev) => (prev >= 10 ? 1 : prev + 1));
+    }, 2500);
+    return () => clearInterval(interval);
+  }, [isActive]);
+  return epoch;
+}
 
 function HeroSection({
   viewMode,
@@ -134,6 +154,7 @@ function HeroSection({
   toggleViewMode: () => void;
 }) {
   const { ref, inView } = useInView({ threshold: 0.2, triggerOnce: false });
+  const epoch = useEpochCounter(viewMode === "machine");
 
   return (
     <section className="hero-section" id="overview" ref={ref}>
@@ -181,7 +202,7 @@ function HeroSection({
             <div className="machine-learning-visual">
               <div className="network-container">
                 <div className="data-flow" />
-                <div className="epoch-counter">Epoch: 1/10</div>
+                <div className="epoch-counter">Epoch: {epoch}/10</div>
                 <div className="network-layer layer-1" />
                 <div className="network-layer layer-2" />
                 <div className="network-layer layer-3" />
@@ -201,6 +222,7 @@ function HeroSection({
 
 function ComparisonSection({ viewMode }: { viewMode: ViewMode }) {
   const { ref, inView } = useInView({ threshold: 0.2, triggerOnce: false });
+  const epoch = useEpochCounter(viewMode === "machine");
 
   return (
     <section className="comparison-section" id="comparison" ref={ref}>
@@ -276,7 +298,7 @@ function ComparisonSection({ viewMode }: { viewMode: ViewMode }) {
                     style={{ animationDelay: `${index * 0.2}s` }}
                   />
                 ))}
-                <div className="epoch-label">Epoch 1/10</div>
+                <div className="epoch-label">Epoch: {epoch}/10</div>
               </div>
             </div>
             <ul className="comparison-points">
@@ -307,6 +329,7 @@ function ComparisonSection({ viewMode }: { viewMode: ViewMode }) {
 function VisualMetaphorSection({ viewMode }: { viewMode: ViewMode }) {
   const { ref, inView } = useInView({ threshold: 0.2, triggerOnce: false });
   const isHuman = viewMode === "human";
+  const epoch = useEpochCounter(!isHuman);
 
   return (
     <section className="visual-metaphor-section" id="action" ref={ref}>
@@ -373,8 +396,7 @@ function VisualMetaphorSection({ viewMode }: { viewMode: ViewMode }) {
                   <div className="network-layer output-layer" />
                 </div>
                 <div className="epoch-counter-large">
-                  <div className="epoch-label">EPOCH</div>
-                  <div className="epoch-number">1/10</div>
+                  <div className="epoch-number">{epoch}/10</div>
                   <div className="progress-bar">
                     <div className="progress-fill" />
                   </div>
@@ -384,7 +406,9 @@ function VisualMetaphorSection({ viewMode }: { viewMode: ViewMode }) {
           </div>
 
           <div className="metaphor-explanation">
-            <h3>{isHuman ? "Selective & Efficient" : "Complete & Methodical"}</h3>
+            <h3>
+              {isHuman ? "Selective & Efficient" : "Complete & Methodical"}
+            </h3>
             <p>
               {isHuman
                 ? "Humans naturally focus on the most relevant information, skipping what's unnecessary. We can quickly browse a book, extract key insights, and form new connections without processing every word."
@@ -424,14 +448,16 @@ function DetailedExplanationSection() {
         animate={inView ? "visible" : "hidden"}
         variants={fadeUp}
       >
-        <h2 className="section-title">Understanding the Differences in Detail</h2>
+        <h2 className="section-title">
+          Understanding the Differences in Detail
+        </h2>
         <p className="section-description">
           Explore the key differences between human learning and neural network
           learning through these interactive cards. Click on each card to learn
           more.
         </p>
         <div className="explanation-cards">
-          {detailedCards.map((card) => {
+          {detailedCards.map(card => {
             const expanded = expandedId === card.id;
             return (
               <motion.div
@@ -498,7 +524,7 @@ function ResourceComparisonSection() {
 
     const x = d3
       .scaleBand()
-      .domain(resourceData.map((d) => d.category))
+      .domain(resourceData.map(d => d.category))
       .range([0, width])
       .padding(0.3);
 
@@ -517,22 +543,22 @@ function ResourceComparisonSection() {
       .enter()
       .append("rect")
       .attr("class", "human-bar")
-      .attr("x", (d) => xFor(d.category) - barWidth / 2)
+      .attr("x", d => xFor(d.category) - barWidth / 2)
       .attr("y", height)
       .attr("width", barWidth)
       .attr("height", 0)
       .attr("fill", "var(--human-color)")
       .transition()
       .duration(1000)
-      .attr("y", (d) => y(d.human))
-      .attr("height", (d) => height - y(d.human));
+      .attr("y", d => y(d.human))
+      .attr("height", d => height - y(d.human));
 
     g.selectAll(".machine-bar")
       .data(resourceData)
       .enter()
       .append("rect")
       .attr("class", "machine-bar")
-      .attr("x", (d) => xFor(d.category) + barWidth / 2)
+      .attr("x", d => xFor(d.category) + barWidth / 2)
       .attr("y", height)
       .attr("width", barWidth)
       .attr("height", 0)
@@ -540,19 +566,19 @@ function ResourceComparisonSection() {
       .transition()
       .duration(1000)
       .delay(300)
-      .attr("y", (d) => y(d.machine))
-      .attr("height", (d) => height - y(d.machine));
+      .attr("y", d => y(d.machine))
+      .attr("height", d => height - y(d.machine));
 
     g.selectAll(".resource-label")
       .data(resourceData)
       .enter()
       .append("text")
       .attr("class", "resource-label")
-      .attr("x", (d) => xFor(d.category) + x.bandwidth() / 2)
+      .attr("x", d => xFor(d.category) + x.bandwidth() / 2)
       .attr("y", height + 40)
       .attr("text-anchor", "middle")
       .attr("font-size", "12px")
-      .text((d) => d.label);
+      .text(d => d.label);
 
     g.append("text")
       .attr("transform", "rotate(-90)")
@@ -578,11 +604,7 @@ function ResourceComparisonSection() {
       .attr("width", 15)
       .attr("height", 15)
       .attr("fill", "var(--machine-color)");
-    legend
-      .append("text")
-      .attr("x", 20)
-      .attr("y", 37)
-      .text("Neural Network");
+    legend.append("text").attr("x", 20).attr("y", 37).text("Neural Network");
   }, [inView]);
 
   return (
@@ -681,8 +703,8 @@ function ConclusionSection() {
                 <h4>Few-Shot Learning</h4>
                 <p>
                   Advancing few-shot learning techniques that allow models to
-                  generalize effectively from a small number of examples, similar
-                  to human abstraction abilities.
+                  generalize effectively from a small number of examples,
+                  similar to human abstraction abilities.
                 </p>
               </div>
             </div>
@@ -780,10 +802,8 @@ function SiteFooter() {
 
 export default function Home() {
   const [viewMode, setViewMode] = React.useState<ViewMode>("human");
-  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const toggleViewMode = () =>
-    setViewMode((current) => (current === "human" ? "machine" : "human"));
-  const closeMobileMenu = () => setMobileMenuOpen(false);
+    setViewMode(current => (current === "human" ? "machine" : "human"));
 
   return (
     <div
@@ -792,42 +812,18 @@ export default function Home() {
       }`}
     >
       <header>
-        <nav className={`main-nav ${mobileMenuOpen ? "menu-open" : ""}`}>
-          <a className="logo" href="#overview" onClick={closeMobileMenu}>
-            Neural Learning Comparison
-          </a>
+        <nav className="main-nav">
+          <div className="logo">Neural Learning Comparison</div>
 
           <button
-            aria-expanded={mobileMenuOpen}
-            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="mobile-menu-toggle"
-            onClick={() => setMobileMenuOpen((open) => !open)}
+            className={`mode-toggle ${viewMode}`}
+            onClick={toggleViewMode}
             type="button"
           >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {viewMode === "human"
+              ? "Switch to Machine Mode"
+              : "Switch to Human Mode"}
           </button>
-
-          <div className="nav-menu">
-            <div className="nav-links">
-              {navLinks.map((link) => (
-                <a href={link.href} key={link.href} onClick={closeMobileMenu}>
-                  {link.label}
-                </a>
-              ))}
-            </div>
-            <button
-              className={`mode-toggle ${viewMode}`}
-              onClick={() => {
-                toggleViewMode();
-                closeMobileMenu();
-              }}
-              type="button"
-            >
-              {viewMode === "human"
-                ? "Switch to Machine Mode"
-                : "Switch to Human Mode"}
-            </button>
-          </div>
         </nav>
       </header>
       <main>

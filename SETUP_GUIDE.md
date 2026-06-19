@@ -30,6 +30,7 @@ pnpm install
 ```
 
 This command will:
+
 - Install all required npm packages
 - Install React, TypeScript, Tailwind CSS, Framer Motion, D3, and other dependencies
 - Create a `node_modules` directory
@@ -41,6 +42,7 @@ pnpm run dev
 ```
 
 You should see output similar to:
+
 ```
   VITE v7.1.7  ready in 432 ms
   ➜  Local:   http://localhost:3000/
@@ -54,27 +56,35 @@ Navigate to `http://localhost:3000` in your web browser. The page will automatic
 ## Available Commands
 
 ### Development
+
 ```bash
 pnpm run dev
 ```
+
 Starts the development server with hot module replacement (HMR).
 
 ### Build for Production
+
 ```bash
 pnpm run build
 ```
+
 Creates an optimized production build in the `dist/` directory.
 
 ### Preview Production Build
+
 ```bash
 pnpm run preview
 ```
+
 Serves the production build locally for testing before deployment.
 
 ### Type Checking
+
 ```bash
 pnpm run check
 ```
+
 Runs TypeScript compiler to check for type errors without building.
 
 ## Project Structure
@@ -126,6 +136,7 @@ All React components are located in `client/src/components/`. Edit any `.tsx` fi
 3. Import and use it in `client/src/App.tsx` or other components
 
 Example:
+
 ```tsx
 // client/src/components/MyComponent.tsx
 export default function MyComponent() {
@@ -138,6 +149,7 @@ export default function MyComponent() {
 ### Port Already in Use
 
 If port 3000 is already in use, you can specify a different port:
+
 ```bash
 pnpm run dev -- --port 3001
 ```
@@ -145,6 +157,7 @@ pnpm run dev -- --port 3001
 ### Dependencies Not Installing
 
 Clear the cache and reinstall:
+
 ```bash
 pnpm store prune
 pnpm install
@@ -153,6 +166,7 @@ pnpm install
 ### Build Errors
 
 Check for TypeScript errors:
+
 ```bash
 pnpm run check
 ```
@@ -160,6 +174,7 @@ pnpm run check
 ### Hot Reload Not Working
 
 Try restarting the development server:
+
 ```bash
 # Stop the server (Ctrl+C)
 pnpm run dev
@@ -178,6 +193,7 @@ This creates a `dist/` folder with optimized production files.
 ### Deploy to Static Hosting
 
 The `dist/` folder can be deployed to:
+
 - Vercel
 - Netlify
 - GitHub Pages
@@ -185,6 +201,7 @@ The `dist/` folder can be deployed to:
 - Any static hosting service
 
 Example with Netlify:
+
 ```bash
 npm install -g netlify-cli
 netlify deploy --prod --dir=dist
@@ -199,6 +216,7 @@ VITE_API_URL=http://localhost:3000
 ```
 
 Access in code:
+
 ```tsx
 const apiUrl = import.meta.env.VITE_API_URL;
 ```
