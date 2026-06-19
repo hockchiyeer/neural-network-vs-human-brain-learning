@@ -2,9 +2,11 @@
 
 An interactive webpage that explains the fundamental differences between human learning and neural network learning approaches.
 
+👉 You can explore the live application rendered from this repository’s source code at: https://xouwhngw.manus.space/ (public demo)
+
 ## Overview
 
-This project explores the inefficiencies of neural networks compared to human learning:
+This project explores the inefficiencies of Neural Networks compared to human learning:
 
 - **Human Learning**: Sparse, fragmented, incremental learning that can extract knowledge from minimal exposure
 - **Neural Networks**: Complete, disciplined batch learning that requires processing entire training datasets through multiple epochs
@@ -19,7 +21,7 @@ This project explores the inefficiencies of neural networks compared to human le
 - **Responsive & Minimalist Design**: Fully responsive layout that works on desktop and mobile devices, utilizing a clean, distraction-free minimalist header
 - **Smooth Animations**: Framer Motion-powered animations and custom keyframes for engaging interactions
 
-## Tech Stack
+## Tech stack
 
 - **React 19**: Modern UI framework
 - **TypeScript**: Type-safe development
@@ -33,28 +35,31 @@ This project explores the inefficiencies of neural networks compared to human le
 
 ```
 client/
-├── src/
-│   ├── components/
-│   │   └── ui/                  # shadcn UI components
-│   ├── pages/
-│   │   ├── Home.tsx             # Main page containing all sections (Hero, Comparison, etc.)
-│   │   └── NotFound.tsx         # 404 fallback page
-│   ├── App.tsx
-│   ├── main.tsx
-│   └── index.css
 ├── index.html
-└── public/
+├── public/
+└── src/
+	├── App.tsx
+	├── main.tsx
+	├── index.css
+	├── components/
+	│   └── ui/            # shadcn UI components
+	└── pages/
+		├── Home.tsx
+		└── NotFound.tsx
 
-key_concepts.md          # Key concepts extracted from requirements
-webpage_design.md       # Design specifications and layout plans
+server/
+├── index.ts
+
+shared/
+└── const.ts
 ```
 
 ## Installation
 
 ### Prerequisites
 
-- Node.js 18+
-- pnpm 10+
+- Node.js (recommended 18+)
+- pnpm (recommended)
 
 ### Setup
 
@@ -62,16 +67,30 @@ webpage_design.md       # Design specifications and layout plans
 
 ```bash
 git clone <repository-url>
-cd neural-learning-comparison-v2
+cd neural-network-vs-human-brain-learning
 ```
 
 2. Install dependencies:
 
 ```bash
+npm install --force
+```
+
+OR 
+
+```bash
 pnpm install
 ```
 
+If you must use npm, running `npm install` is supported but pnpm is recommended to match the project's lockfile.
+
 3. Start the development server:
+
+```bash
+npm run dev
+```
+
+OR 
 
 ```bash
 pnpm run dev
@@ -83,10 +102,10 @@ pnpm run dev
 
 ### Available Scripts
 
-- `pnpm run dev` - Start the development server with hot reload
-- `pnpm run build` - Build the project for production
-- `pnpm run preview` - Preview the production build locally
-- `pnpm run check` - Run TypeScript type checking
+- `pnpm run dev` / `npm run dev` - Start the development server (Vite)
+- `pnpm run build` / `npm run build` - Build the project; this repository also bundles a small server build (`server/index.ts`) into `dist/`
+- `pnpm run preview` / `npm run preview` - Preview the production build locally
+- `pnpm run check` / `npm run check` - Run TypeScript type checking
 
 ### Key Components
 
@@ -96,11 +115,11 @@ The landing section with an interactive toggle to switch between Human and Machi
 
 #### ComparisonSection
 
-Side-by-side comparison of human learning vs neural network learning with key characteristics and visual representations.
+Side-by-side comparison of human learning vs Neural Network learning with key characteristics and visual representations.
 
 #### VisualMetaphorSection
 
-Animated metaphors showing how humans learn (browsing books, selective highlighting) vs how neural networks process data (sequential, complete processing).
+Animated metaphors showing how humans learn (browsing books, selective highlighting) vs how Neural Networks process data (sequential, complete processing).
 
 #### DetailedExplanationSection
 
@@ -113,7 +132,7 @@ Expandable cards with in-depth explanations of four key differences:
 
 #### ResourceComparisonSection
 
-D3-powered interactive chart comparing resource intensity (time, energy, storage, flexibility, generalization) between human and neural network learning.
+D3-powered interactive chart comparing resource intensity (time, energy, storage, flexibility, generalization) between human and Neural Network learning.
 
 #### ConclusionSection
 
@@ -121,7 +140,7 @@ Future directions and thought experiments about bridging the gap between human a
 
 ## Design Philosophy
 
-The website uses a dual-color design system:
+The Website uses a dual-color design system:
 
 - **Human Learning**: Blue tones (#4a6fa5) representing flexibility and creativity
 - **Machine Learning**: Teal tones (#2a9d8f) representing structure and computation
@@ -136,17 +155,23 @@ The design emphasizes:
 
 ## Deployment
 
-The project is deployed to a permanent URL: https://xouwhngw.manus.space
+This repository includes a demo deployment at: https://xouwhngw.manus.space
 
 To deploy your own version:
 
 1. Build the project:
 
 ```bash
+npm run build
+```
+
+OR
+
+```bash
 pnpm run build
 ```
 
-2. The `dist/` folder contains the production build ready for deployment to any static hosting service.
+The `dist/` folder will contain the production client build. This project also compiles `server/index.ts` into `dist/` as part of the build script.
 
 ## Browser Support
 
